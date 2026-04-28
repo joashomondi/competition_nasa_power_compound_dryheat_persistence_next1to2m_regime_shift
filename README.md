@@ -1,11 +1,26 @@
 ## NASA POWER Compound Dry-Heat Persistence Risk (Next 1–2 Months)
 
-Kaggle-style competition package built from **NASA POWER** monthly meteorology.
+Portfolio-ready, Kaggle-style prediction task built from **NASA POWER** monthly meteorology.
 
-- **Task**: binary classification — predict `pred_compound_dryheat_persist_next`
-- **Target**: whether compound dry-heat conditions persist over the next 1–2 months (panelized by horizon/segment)
-- **Split**: time-based regime shift (see `dataset_card.md`)
-- **Metric**: composite LogLoss + slice LogLoss + (1 - AUPRC) (see `instruction.md`)
+### What you’re predicting
+- **Task**: binary classification
+- **Predict**: `pred_compound_dryheat_persist_next`
+- **Target**: `target_compound_dryheat_persist_next` — compound dry-heat conditions persist in the next **1 or 2 months**
+- **Panelization**: rows are expanded across `segment_id` (different physical indices) and `horizon_m ∈ {1,2}`
+
+### Data & evaluation highlights
+- **Rows**: train **105,768**, test **60,510**
+- **Positive rate (train)**: ~**0.110**
+- **Split**: time-based regime shift (details in `dataset_card.md`)
+- **Metric**: composite scorer (LogLoss overall + slice LogLoss + (1 − AUPRC)); see `instruction.md`
+- **Slice**: `slice_arid_windy` focuses on arid/windy regimes where dry-heat persistence is most impactful
+
+### Repository contents
+- `train.csv`, `test.csv`, `solution.csv`
+- `sample_submission.csv`, `perfect_submission.csv`
+- `build_dataset.py`, `build_meta.json`
+- `score_submission.py`
+- `instruction.md`, `golden_workflow.md`, `dataset_card.md`
 
 ### Quickstart
 
@@ -13,4 +28,8 @@ Kaggle-style competition package built from **NASA POWER** monthly meteorology.
 python build_dataset.py
 python score_submission.py --submission-path sample_submission.csv --solution-path solution.csv
 ```
+
+Baseline tips:
+- Treat `site_id`, `segment_id`, and `horizon_m` as categorical
+- Calibrate probabilities (LogLoss-heavy metric)
 
