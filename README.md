@@ -33,3 +33,16 @@ Baseline tips:
 - Treat `site_id`, `segment_id`, and `horizon_m` as categorical
 - Calibrate probabilities (LogLoss-heavy metric)
 
+### Why this is interesting (and non-trivial)
+- **Compound hazard**: dry-heat is not just “hot”—it’s heat + low moisture + (optionally) wind; the dataset includes multiple physical indices via `segment_id`.
+- **Seasonality traps**: the biggest “gotcha” is learning the calendar instead of the regime transition; time splits pressure this.
+- **Slice pressure**: `slice_arid_windy` focuses on the regimes that are most operationally meaningful (and hardest to calibrate).
+
+### Target intuition
+The label answers:
+> “Once conditions become dry-and-hot, will they *stay* dry-and-hot into the next 1–2 months?”
+
+### Source
+NASA POWER:
+- `https://power.larc.nasa.gov/`
+
